@@ -7,10 +7,7 @@ import laravel from "laravel-vite-plugin";
 export default defineConfig({
     plugins: [
         laravel({
-            input: [
-                "resources/assets/js/app.ts",
-                "resources/assets/js/remote/app.ts",
-            ],
+            input: ["resources/assets/js/app.ts"],
             refresh: true,
         }),
         vue({
@@ -28,6 +25,12 @@ export default defineConfig({
             "@": path.resolve(__dirname, "./resources/assets/js"),
             "@modules": path.resolve(__dirname, "./node_modules"),
         },
+    },
+    server: {
+        host: "0.0.0.0",
+        port: 5173,
+        strictPort: true,
+        origin: "http://localhost:5173",
     },
     test: {
         environment: 'jsdom',

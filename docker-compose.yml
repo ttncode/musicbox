@@ -1,0 +1,36 @@
+services:
+    app:
+        build:
+            context: .
+            target: prod
+        env_file: .env
+        environment:
+            DB_HOST: mysql
+            DB_PORT: 3306
+        depends_on:
+            - mysql
+        restart: unless-stopped
+
+    nginx:
+        build:
+            context: .
+            target: nginx
+        ports:
+            - "8000:80"
+        depends_on:
+            - app
+        restart: unless-stopped
+
+    mysql:
+        image: mysql:8
+        environment:
+            MYSQL_DATABASE: ${DB_DATABASE}
+            MYSQL_USER: ${DB_USERNAME}
+            MYSQL_PASSWORD: ${DB_PASSWORD}
+            MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+        volumes:
+            - mysql_data:/var/lib/mysql
+        restart: unless-stopped
+
+volumes:
+    mysql_data:

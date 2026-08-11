@@ -1,0 +1,29 @@
+services:
+    app:
+        build:
+            target: dev
+        environment:
+            APP_ENV: local
+            APP_DEBUG: "true"
+        volumes:
+            - .:/var/www/html
+            - /var/www/html/vendor
+        command: php-fpm
+
+    nginx:
+        volumes:
+            - .:/var/www/html
+
+    mysql:
+        ports:
+            - "3306:3306"
+
+    vite:
+        image: node:20-alpine
+        working_dir: /app
+        volumes:
+            - .:/app
+            - /app/node_modules
+        command: sh -c "yarn install && yarn dev --host"
+        ports:
+            - "5173:5173"
