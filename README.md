@@ -10,7 +10,7 @@
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/ttncode/musicbox.git
+git clone https://github.com/ttndevfullstack/music_box_stream_player.git
 cd musicbox
 
 # 2. Create your environment file
